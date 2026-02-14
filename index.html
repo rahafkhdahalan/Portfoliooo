@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Joma. | Gaza</title>
+
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Optional fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root { color-scheme: light; }
+    body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    .font-display { font-family: "Space Grotesk", Inter, system-ui, sans-serif; }
+    .text-shadow-sm { text-shadow: 0 2px 10px rgba(0,0,0,.08); }
+    @keyframes wave { 0%{transform:rotate(0)} 15%{transform:rotate(14deg)} 30%{transform:rotate(-8deg)} 40%{transform:rotate(14deg)} 50%{transform:rotate(-4deg)} 60%{transform:rotate(10deg)} 70%{transform:rotate(0)} 100%{transform:rotate(0)} }
+    .animate-wave { display:inline-block; animation: wave 2.2s ease-in-out infinite; transform-origin: 70% 70%; }
+  </style>
+
+  <script>
+    // Tailwind theme tokens (light, similar feel)
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            background: "#ffffff",
+            foreground: "#0b0f19",
+            primary: "#2563eb",
+            accent: "#22c55e",
+            secondary: "#f3f4f6",
+            muted: "#f4f4f5",
+            border: "#e5e7eb",
+            destructive: "#ef4444",
+            card: "#ffffff",
+            "muted-foreground": "#6b7280"
+          },
+          borderRadius: { "3xl": "1.5rem" }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="min-h-screen bg-background text-foreground overflow-x-hidden">
+  <!-- Nav -->
+  <nav id="nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-4 md:px-8 py-6 bg-transparent">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <a href="#top" class="font-display font-bold text-2xl text-primary tracking-tight hover:opacity-80 transition-opacity">
+        Joma<span class="text-foreground">.</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8">
+        <button data-scroll="about" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">About</button>
+        <button data-scroll="struggles" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">My Story</button>
+        <button data-scroll="gallery" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Gallery</button>
+        <button data-scroll="support" class="rounded-full px-6 py-2.5 bg-primary text-white shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 transition-all">
+          Support Me
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="top" class="relative min-h-screen flex items-center justify-center pt-20 pb-20 px-4">
+    <div class="absolute inset-0 z-0">
+      <div class="absolute inset-0 bg-gradient-to-b from-white/90 via-white/60 to-white z-10"></div>
+      <img src="./images/header-bg.jpg" alt="Background" class="w-full h-full object-cover opacity-40" />
+    </div>
+
+    <div class="relative z-10 max-w-4xl w-full mx-auto text-center space-y-8">
+      <div class="relative mx-auto w-40 h-40 md:w-56 md:h-56">
+        <div class="absolute inset-0 rounded-full border-4 border-white/50 shadow-2xl"></div>
+        <img src="./images/profile.jpg" alt="Joma Profile" class="w-full h-full rounded-full object-cover shadow-inner object-[center_10%]" />
+        <div class="absolute bottom-2 right-2 bg-green-500 w-6 h-6 rounded-full border-4 border-white animate-pulse"></div>
+      </div>
+
+      <div class="space-y-4">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary font-medium text-sm tracking-wide mb-2 border border-primary/20">
+          Web Developer | Student
+        </span>
+
+        <h1 class="text-5xl md:text-7xl font-display font-bold tracking-tight text-foreground text-shadow-sm">
+          Hi, I'm Joma <br class="hidden md:block" />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">from Gaza</span>
+          <span class="ml-4 inline-block animate-wave">👋</span>
+        </h1>
+
+        <p class="text-xl md:text-2xl text-muted-foreground font-light max-w-2xl mx-auto leading-relaxed">
+          Building a future through code and resilience.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="https://wa.me/972568985150" target="_blank" rel="noopener noreferrer"
+           class="rounded-full px-8 py-4 text-lg font-semibold bg-primary text-white shadow-xl shadow-primary/25 hover:shadow-2xl hover:shadow-primary/40 hover:-translate-y-1 transition-all inline-flex items-center">
+          <!-- icon -->
+          <svg class="mr-2 h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.66 15.02L2 22l5.13-1.34A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.11-1.14l-.3-.18-3.04.79.81-2.96-.2-.31A8 8 0 1 1 12 20Zm4.61-5.3c-.25-.12-1.48-.73-1.71-.81-.23-.08-.4-.12-.57.12-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.12-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.1-.51.11-.11.25-.3.37-.45.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.38-.78-1.9-.2-.48-.4-.42-.57-.43h-.49c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.08 0 1.23.89 2.42 1.02 2.59.12.17 1.75 2.68 4.23 3.76.59.25 1.05.4 1.41.51.59.19 1.13.16 1.55.1.47-.07 1.48-.61 1.69-1.2.21-.59.21-1.09.15-1.2-.06-.11-.23-.17-.49-.29Z"/></svg>
+          Chat on WhatsApp
+        </a>
+
+        <button data-scroll="about"
+                class="rounded-full px-8 py-4 text-lg font-medium border-2 border-border hover:bg-secondary/50 transition-all inline-flex items-center">
+          Read My Story
+          <svg class="ml-2 h-5 w-5 opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-24 px-4 md:px-8 bg-secondary/30 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+    <div class="absolute bottom-0 left-0 w-64 h-64 bg-accent/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+
+    <div class="max-w-4xl mx-auto relative z-10">
+      <div class="text-center mb-12">
+        <h2 class="font-display text-4xl md:text-5xl font-bold">About Me</h2>
+        <p class="mt-3 text-muted-foreground text-lg">A journey of hope and determination.</p>
+        <div class="mt-6 mx-auto h-1 w-20 bg-primary/30 rounded-full"></div>
+      </div>
+
+      <div class="grid md:grid-cols-5 gap-12 items-center">
+        <div class="md:col-span-2 relative">
+          <div class="aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500">
+            <img src="./images/gallery-1.jpg" alt="Joma Portrait" class="w-full h-full object-cover object-[center_20%]" />
+          </div>
+        </div>
+
+        <div class="md:col-span-3 space-y-6">
+          <p class="text-lg leading-relaxed text-muted-foreground">
+            <span class="text-foreground font-semibold text-2xl font-display block mb-4">Hello friend.</span>
+            My name is <strong class="text-primary">Jomaa Khaled Dahlan</strong>. I am a university student passionate about learning and building a better future. Unfortunately, the war has deeply affected my dreams and ambitions, challenging me to stay strong and hopeful despite the hardships.
+          </p>
+
+          <p class="text-lg leading-relaxed text-muted-foreground">
+            My father is a doctor, and his dedication to helping others has inspired me to pursue my own path of making a positive impact. I believe that through education and perseverance, we can overcome even the toughest obstacles.
+          </p>
+
+          <div class="pt-4 flex gap-4">
+            <div class="flex flex-col">
+              <span class="text-3xl font-display font-bold">20+</span>
+              <span class="text-sm text-muted-foreground uppercase tracking-wider">Projects</span>
+            </div>
+            <div class="w-px bg-border h-12"></div>
+            <div class="flex flex-col">
+              <span class="text-3xl font-display font-bold">100%</span>
+              <span class="text-sm text-muted-foreground uppercase tracking-wider">Committed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reality -->
+  <section id="struggles" class="py-24 px-4 md:px-8 bg-background">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="font-display text-4xl md:text-5xl font-bold">My Reality</h2>
+        <div class="mt-6 mx-auto h-1 w-20 bg-primary/30 rounded-full"></div>
+      </div>
+
+      <div class="overflow-hidden border-none shadow-2xl rounded-2xl bg-gradient-to-br from-white to-secondary/20">
+        <div class="grid md:grid-cols-2">
+          <div class="p-8 md:p-12 flex flex-col justify-center space-y-6 order-2 md:order-1">
+            <div class="inline-flex items-center gap-2 text-destructive font-medium bg-destructive/10 px-3 py-1 rounded-full w-fit">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10Z"/></svg>
+              <span>Resilience in Adversity</span>
+            </div>
+
+            <h3 class="text-2xl font-bold font-display">
+              Shattered Dreams, <br/> Unbroken Spirit.
+            </h3>
+
+            <p class="text-muted-foreground leading-relaxed">
+              Living in Gaza during the war has been one of the toughest experiences of my life. The destruction around me not only shattered buildings but also shattered dreams. Many opportunities that I once hoped for have been taken away, and the uncertainty of the future weighs heavily on my heart.
+            </p>
+
+            <p class="text-muted-foreground leading-relaxed">
+              Despite the hardships, I try to stay strong and keep my focus on education and growth. The resilience of my community and family gives me hope that better days will come. I am determined to rebuild my life and contribute to a brighter future for Gaza.
+            </p>
+          </div>
+
+          <div class="relative h-64 md:h-auto order-1 md:order-2">
+            <img src="./images/header-bg.jpg" alt="Struggles" class="absolute inset-0 w-full h-full object-cover object-top" />
+            <div class="absolute inset-0 bg-primary/20 mix-blend-multiply"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="py-24 px-4 md:px-8 bg-secondary/30">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="font-display text-4xl md:text-5xl font-bold">Gallery</h2>
+        <p class="mt-3 text-muted-foreground text-lg">Snapshots from my life and surroundings.</p>
+        <div class="mt-6 mx-auto h-1 w-20 bg-primary/30 rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- big tile -->
+        <div class="md:col-span-2 md:row-span-2">
+          <div class="relative overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 group bg-muted aspect-[16/10]">
+            <img src="./images/gallery-1.jpg" alt="Life in Gaza" class="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-500 ease-out" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+              <p class="text-white font-medium text-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-300">Life in Gaza</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 tiles -->
+        <div class="col-span-1">
+          <div class="relative overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 group bg-muted aspect-[4/3]">
+            <img src="./images/gallery-2.jpg" alt="Resilience" class="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-500 ease-out" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+              <p class="text-white font-medium text-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-300">Resilience</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-1">
+          <div class="relative overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 group bg-muted aspect-[4/3]">
+            <img src="./images/gallery-3.jpg" alt="Moments of Hope" class="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-500 ease-out" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+              <p class="text-white font-medium text-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-300">Moments of Hope</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-1">
+          <div class="relative overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 group bg-muted aspect-[4/3]">
+            <img src="./images/header-bg.jpg" alt="Landscapes" class="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-500 ease-out" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+              <p class="text-white font-medium text-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-300">Landscapes</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Support -->
+  <section id="support" class="py-24 px-4 md:px-8 bg-background relative">
+    <div class="max-w-3xl mx-auto text-center">
+      <div class="text-center mb-12">
+        <h2 class="font-display text-4xl md:text-5xl font-bold">Support My Journey</h2>
+        <div class="mt-6 mx-auto h-1 w-20 bg-primary/30 rounded-full"></div>
+      </div>
+
+      <div class="bg-card border border-border/50 rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-primary via-accent to-primary"></div>
+
+        <p class="text-xl text-muted-foreground mb-8 font-light">
+          If you'd like to support my work, my education, and my future projects, your contribution means the world to me.
+        </p>
+
+        <div class="bg-secondary/50 rounded-xl p-6 mb-8 border border-border">
+          <p class="text-sm text-muted-foreground font-semibold uppercase tracking-widest mb-3">USDT (TRC-20) Address</p>
+
+          <div class="flex flex-col md:flex-row items-center gap-4">
+            <code id="usdt" class="flex-1 bg-background px-4 py-3 rounded-lg border border-border font-mono text-sm break-all w-full text-center md:text-left select-all">
+              TXSiAmsqFU4AvYDyKJ6gD5WKJG89178ZDZ
+            </code>
+
+            <button id="copyBtn"
+                    class="w-full md:w-auto transition-all duration-300 min-w-[140px] rounded-lg px-5 py-3 bg-primary text-white hover:opacity-95 inline-flex items-center justify-center">
+              <span id="copyIcon" class="mr-2">📋</span>
+              <span id="copyText">Copy Address</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="text-sm text-muted-foreground/60 italic">
+          Your support helps me continue my education and survive these challenging times. Thank you.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 bg-foreground text-white text-center">
+    <div class="container mx-auto px-4">
+      <h2 class="font-display font-bold text-2xl mb-6">Joma.</h2>
+
+      <div class="flex justify-center gap-6 mb-8">
+        <a href="https://wa.me/972568985150" target="_blank" rel="noopener noreferrer"
+           class="p-3 bg-white/10 rounded-full hover:bg-white/20 transition-colors" aria-label="WhatsApp">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.66 15.02L2 22l5.13-1.34A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.11-1.14l-.3-.18-3.04.79.81-2.96-.2-.31A8 8 0 1 1 12 20Zm4.61-5.3c-.25-.12-1.48-.73-1.71-.81-.23-.08-.4-.12-.57.12-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.12-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.1-.51.11-.11.25-.3.37-.45.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.38-.78-1.9-.2-.48-.4-.42-.57-.43h-.49c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.08 0 1.23.89 2.42 1.02 2.59.12.17 1.75 2.68 4.23 3.76.59.25 1.05.4 1.41.51.59.19 1.13.16 1.55.1.47-.07 1.48-.61 1.69-1.2.21-.59.21-1.09.15-1.2-.06-.11-.23-.17-.49-.29Z"/></svg>
+        </a>
+      </div>
+
+      <div class="h-px w-24 bg-white/10 mx-auto mb-8"></div>
+
+      <p class="text-white/40 font-light text-sm">
+        &copy; 2025 Joma | Gaza - All Rights Reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[9999] hidden">
+    <div class="bg-primary text-white px-5 py-3 rounded-xl shadow-2xl border border-white/10">
+      <div class="font-semibold" id="toastTitle">Address Copied!</div>
+      <div class="text-sm opacity-90" id="toastDesc">TRC-20 address copied to clipboard.</div>
+    </div>
+  </div>
+
+  <script>
+    // Nav shadow on scroll
+    const nav = document.getElementById('nav');
+    const onScroll = () => {
+      if (window.scrollY > 50) {
+        nav.classList.remove('py-6','bg-transparent');
+        nav.classList.add('py-3','bg-white/80','backdrop-blur-lg','border-b','shadow-sm');
+      } else {
+        nav.classList.add('py-6','bg-transparent');
+        nav.classList.remove('py-3','bg-white/80','backdrop-blur-lg','border-b','shadow-sm');
+      }
+    };
+    window.addEventListener('scroll', onScroll);
+    onScroll();
+
+    // Smooth scroll buttons
+    document.querySelectorAll('[data-scroll]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-scroll');
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Copy USDT + toast
+    const copyBtn = document.getElementById('copyBtn');
+    const usdt = document.getElementById('usdt');
+    const toast = document.getElementById('toast');
+    const copyText = document.getElementById('copyText');
+    const copyIcon = document.getElementById('copyIcon');
+
+    function showToast(title, desc) {
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastDesc').textContent = desc || '';
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2000);
+    }
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(usdt.textContent.trim());
+        copyBtn.classList.add('bg-green-500');
+        copyText.textContent = 'Copied';
+        copyIcon.textContent = '✅';
+        showToast('Address Copied!', 'TRC-20 address copied to clipboard.');
+        setTimeout(() => {
+          copyBtn.classList.remove('bg-green-500');
+          copyText.textContent = 'Copy Address';
+          copyIcon.textContent = '📋';
+        }, 2000);
+      } catch (e) {
+        showToast('Failed to copy', 'Your browser blocked clipboard access.');
+      }
+    });
+  </script>
+</body>
+</html>
